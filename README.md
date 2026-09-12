@@ -3,6 +3,31 @@ This repository contains data from:
 
 Grabe V, Baschwitz A, Dweck HKM, Lavista-Llanos S, Hansson BS, Sachse S. Elucidating the Neuronal Architecture of Olfactory Glomeruli in the Drosophila Antennal Lobe. Cell Rep. 2016 Sep 20;16(12):3401-3413. doi: [10.1016/j.celrep.2016.08.063](https://doi.org/10.1016/j.celrep.2016.08.063)
 
+BibTeX citation (for above reference):
+```
+@Article{Grabe2016,
+author={Grabe, Veit
+and Baschwitz, Amelie
+and Dweck, Hany K.M.
+and Lavista-Llanos, Sofia
+and Hansson, Bill S.
+and Sachse, Silke},
+title={Elucidating the Neuronal Architecture of Olfactory Glomeruli in the <em>Drosophila</em> Antennal Lobe},
+journal={Cell Reports},
+year={2016},
+month={Sep},
+day={20},
+publisher={Elsevier},
+volume={16},
+number={12},
+pages={3401-3413},
+abstract={Olfactory glomeruli are morphologically conserved spherical compartments of the olfactory system, distinguishable solely by their chemosensory repertoire, anatomical position, and volume. Little is known, however, about their numerical neuronal composition. We therefore characterized their neuronal architecture and correlated these anatomical features with their functional properties in Drosophila melanogaster. We quantitatively mapped all olfactory sensory neurons (OSNs) innervating each glomerulus, including sexually dimorphic distributions. Our data reveal the impact of OSN number on glomerular dimensions and demonstrate yet unknown sex-specific differences in several glomeruli. Moreover, we quantified uniglomerular projection neurons for each glomerulus, which unraveled a glomerulus-specific numerical innervation. Correlation between morphological features and functional specificity showed that glomeruli innervated by narrowly tuned OSNs seem to possess a larger number of projection neurons and are involved in less lateral processing than glomeruli targeted by broadly tuned OSNs. Our study demonstrates that the neuronal architecture of each glomerulus encoding crucial odors is unique.},
+issn={2211-1247},
+doi={10.1016/j.celrep.2016.08.063},
+url={https://doi.org/10.1016/j.celrep.2016.08.063}
+}
+```
+
 
 ### Previously online data
 
