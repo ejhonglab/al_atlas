@@ -29,6 +29,29 @@ url={https://doi.org/10.1016/j.celrep.2016.08.063}
 ```
 
 
+### Exported formats
+
+`grabe2016/` has the atlas on the voxel grid of `invivoALstack.tif` (0.34 x 0.34 x 0.96 um):
+- `labels.tif`: 108 glomeruli (54 per AL), listed in `structures.csv` with side,
+  receptor, color, volume and centroid
+- `al_mask.tif`: both antennal lobes
+- `meshes/*.ply`, `atlas.glb`: every structure in the PDF (glomeruli, ALs, commissure,
+  antennal nerve), in um, so voxel index = coordinate / spacing. Not committed (~60 MB).
+
+`hemibrain/` has the 58 right AL glomeruli from `pk_hemibrain_atlas_colored_hover.html`
+(`labels.tif` at 0.5 um, `glomeruli.csv`, and meshes). A few of these meshes look like
+fragments: VM2 (14 um^3), and DA4l, DA4m and DM5, which are 3-10x smaller relative to
+the other glomeruli than in the Grabe atlas. Use the neuPrint ROI meshes if you need them.
+
+To regenerate (with [uv](https://docs.astral.sh/uv/getting-started/installation/)):
+```
+uv run export_atlas.py
+uv run export_hemibrain.py
+```
+`u3d.py` reads the meshes out of the PDF's U3D stream, and `amira.py` reads the `.am`
+label field.
+
+
 ### Previously online data
 
 The following files were previously available here:
@@ -49,8 +72,7 @@ I was able to interact with the 3D PDF data using Adobe Acrobat 9.5.5 on Ubuntu 
 Current versions of Adobe Acrobat may also work, but are just no longer supported on
 Linux. The stock Ubuntu PDF reader did not render the 3D data.
 
-The PDF format has the 3D segmentation information to qualitatively interact with, but I
-found it not practically convertable into more useful 3D formats.
+See [Exported formats](#exported-formats) for the PDF's 3D data in other formats.
 
 
 #### Getting Adobe Acrobat working on Linux
@@ -82,10 +104,10 @@ The folder `from_veit/` contain exports of the same data as should be in the PDF
 whatever format used to be on their website, into other formats I tried. Veit Grabe and
 Silke Sasche kindly helped me get these alternative formats.
 
-The `.am` file can seemingly be loaded into Fiji with the `Import -> Amira...` option,
-though it's unclear how to get this into a more useful format. It also seems as though
-the file might not be fully-correctly-loaded by Fiji, as there is a console error that
-appears while loading it.
+The `.am` file is a label field on the same grid as `invivoALstack.tif`, and is what
+`export_atlas.py` takes `grabe2016/labels.tif` from. Its `VP2_*_VM6andVC6` labels seem
+to lump VP2 with VM6 and VC6, so VP2 comes from the PDF instead. Fiji's
+`Import -> Amira...` also opens it, though with a console error.
 
 The same import option seemed to stall using the `.surf.am` file.
 
